@@ -1,6 +1,6 @@
 # Quotes
 
-Quotes I found intriguing.
+Quotes I find intriguing.
 
 ```typst
 #quote(block: true, attribution: [Robert J. O'Neill \ October 24, 2026 ·  _How Osama Bin Laden Was Found, Killed, & Raid Strategy_])[
