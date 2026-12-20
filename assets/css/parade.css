@@ -1,27 +1,22 @@
 /* The parade: doodled stick figures walk in and out along a strip of grass
-   and flowers (see assets/js/parade.js). On most pages the strip is fixed to
-   the bottom of the window; on writing pieces (body.piece) it sits at the
-   end of the page instead, so it never covers the text while reading. */
+   and flowers fixed to the bottom of the window (see assets/js/parade.js). */
 
-/* fixed strip: keep the last line clear of the grass, and let the "last
-   updated" footer flow after the text instead of hiding under the grass */
-body:not(.piece) {
+/* keep the last line clear of the grass, and let the "last updated" footer
+   flow after the text instead of hiding under the grass */
+body {
   padding-bottom: 10rem;
 }
 
-body:not(.piece) #last-updated {
+#last-updated {
   position: static;
   padding: 1rem 0 0;
   background: none;
 }
 
-body.piece {
-  padding-bottom: 0;
-}
-
 /* ---- the parade ---- */
 
 .lane {
+  isolation: isolate;
   position: fixed;
   left: 0;
   right: 0;
@@ -34,11 +29,6 @@ body.piece {
   background: linear-gradient(transparent, var(--paper) 35%);
 }
 
-.lane.inline {
-  position: relative;
-  margin: 6rem 0 3.5rem; /* clear of the fixed "last updated" footer */
-  background: none;
-}
 
 .walker {
   position: absolute;
@@ -66,6 +56,16 @@ body.piece {
 }
 
 .fig .thick { stroke-width: 4.2; }
+
+/* paper-colored outline under each figure (see makeWalker in parade.js) */
+.fig .halo .ln,
+.fig .halo circle,
+.fig .halo ellipse {
+  stroke: var(--paper);
+  stroke-width: 7;
+}
+.fig .halo .thick { stroke-width: 8.5; }
+.fig .halo text { display: none; }
 .fig .accent { stroke: var(--accent); }
 .fig text { fill: currentColor; font-family: inherit; font-size: 11px; opacity: 0; }
 
@@ -88,20 +88,8 @@ body[data-boil="2"] .boil { filter: url(#boil2); }
 
 .meadow .grass { stroke: #4a8a36; }
 
-.meadow .flower {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: sway 3.2s ease-in-out infinite alternate;
-}
 
-@keyframes sway {
-  from { transform: rotate(-5deg); }
-  to { transform: rotate(5deg); }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .meadow .flower { animation: none; }
-}
 
 @media (max-width: 760px) {
   .lane { height: 110px; --fig: 62px; }
