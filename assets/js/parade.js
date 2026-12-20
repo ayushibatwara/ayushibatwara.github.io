@@ -176,7 +176,10 @@ function makeWalker(act, x, dir) {
   const D = (WALK_DUR[act] || 1.1) * (0.92 + Math.random() * 0.16);
   const el = document.createElement("div");
   el.className = "walker fig";
-  el.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="stick figure ${act}"><g class="boil">${walk(D, ACTS[act](D, dir))}</g></svg>`;
+  // drawn twice: a thick paper-colored copy underneath (the "halo") knocks the
+  // flowers out behind the lines, so the figure reads clearly in front of them
+  const body = walk(D, ACTS[act](D, dir));
+  el.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="stick figure ${act}"><g class="boil"><g class="halo">${body}</g>${body}</g></svg>`;
   lane.appendChild(el);
   // planted foot travels 25 units per half-stride, so the body moves 50 units per cycle: no moonwalking
   const w = { act, el, x, dir, size, speed: 0.5 * size / D };
@@ -221,7 +224,10 @@ function flower(x, g) {
     petals += `<ellipse class="ln" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(r * .9).toFixed(1)}" ry="${(r * .6).toFixed(1)}" transform="rotate(${(a * 180 / Math.PI).toFixed(0)} ${px.toFixed(1)} ${py.toFixed(1)})" style="fill:${col}"/>`;
   }
   const leaf = Math.random() < .7 ? `<path class="ln grass" d="M${x + sway * .3} ${g - h * .35} q${rnd(5, 8)} ${-rnd(3, 6)} ${rnd(8, 11)} ${-rnd(0, 3)} q-${rnd(4, 6)} ${rnd(4, 6)} -${rnd(8, 11)} ${rnd(0, 3) + 3}"/>` : "";
-  return `<g class="flower" style="animation-delay:${rnd(-3, 0).toFixed(2)}s;animation-duration:${rnd(2.6, 4).toFixed(2)}s">
+  // sway with SMIL rather than a CSS animation: CSS-animated transforms get
+  // their own compositing layer, which can paint flowers over the figures
+  const sw = rnd(3, 6), dur = rnd(2.6, 4).toFixed(2), pivot = `${x} ${g}`;
+  return `<g>${reduce ? "" : `<animateTransform attributeName="transform" type="rotate" values="${-sw} ${pivot};${sw} ${pivot};${-sw} ${pivot}" dur="${dur * 2}s" begin="${rnd(-4, 0).toFixed(2)}s" repeatCount="indefinite" calcMode="spline" keySplines="${SPL};${SPL}"/>`}
     <path class="ln grass" d="M${x} ${g} C${x - 4} ${g - h * .35} ${x + sway + 4} ${g - h * .65} ${x + sway} ${top}"/>${leaf}${petals}
     <circle class="ln" cx="${x + sway}" cy="${top}" r="${(r * .55).toFixed(1)}" style="fill:#f2c14e"/></g>`;
 }
@@ -249,8 +255,7 @@ addEventListener("resize", () => { if (lane && Math.abs(lane.clientWidth - meado
 
 function buildLane() {
   lane = document.createElement("div");
-  // writing pieces get the strip at the end of the page, not fixed over the text
-  lane.className = document.body.classList.contains("piece") ? "lane inline" : "lane floor";
+  lane.className = "lane floor";
   lane.setAttribute("aria-hidden", "true");
   document.body.appendChild(lane);
   // start mid-parade so the line isn't empty on load
