@@ -1,7 +1,7 @@
-// Home page "parade": doodled stick figures walk in and out along a strip of
-// grass and flowers at the bottom of the window, each doing something
-// (reading, typing, lifting, eating, cooking, singing, dancing in a lehenga,
-// sleepwalking).
+// The "parade": doodled stick figures walk in and out along a strip of
+// grass and flowers at the bottom of the page, each doing something
+// (reading, typing, lifting, eating, cooking, singing, disco dancing,
+// listening to music, sleepwalking).
 // Figures are 100x100 SVGs animated with SMIL (works in Safari too); a small
 // requestAnimationFrame loop moves them across the screen. The hand-drawn
 // "line boil" swaps between three slightly different wobble filters.
@@ -113,23 +113,34 @@ const ACTS = {
       ${note(0, 64, 0)}${note(1.2, 66, -3)}${note(2.4, 62, 3)}`;
   },
 
-  // dancing in a lehenga: the flared skirt swishes side to side (and hides the
-  // walking legs but for the feet) and the arms trade off overhead
-  dancer: D => {
-    const t = 1.3, paper = 'style="fill:var(--paper)"';
-    const up = "M51 38 L62 30 L65 17 L69 14", out = "M51 38 L38 38 L28 33 L26 30";
-    const L1 = "M46 53 L54 53 L70 88 Q46 96 22 84 Z", R1 = "M46 53 L54 53 L78 84 Q54 96 30 88 Z";
-    return `<g>${move("rotate", ["-7 52 30", "7 52 30", "-7 52 30"], t)}
-        <circle class="ln" cx="46.5" cy="16.5" r="3.2" style="fill:currentColor" stroke-width="1.4"/>
+  // disco: hand on hip, the other arm snaps between pointing up at the sky
+  // and down across the body, head bopping, sparkles on the beat
+  disco: D => {
+    const t = 1.1, kt = "0;.38;.5;.88;1";
+    const up = "M51 38 L60 28 L69 15", down = "M51 38 L41 47 L31 57";
+    const spark = (x, y, b) => `<path class="ln" stroke-width="1.4" d="M${x} ${y - 3} l0 6 M${x - 3} ${y} l6 0">${fade("0;1;0;0", t * 2, "0;.1;.3;1", b + "s")}</path>`;
+    return `<g>${move("rotate", ["-6 52 30", "-6 52 30", "6 52 30", "6 52 30", "-6 52 30"], t, kt)}${head(53, 22)}</g>
+      ${L("M51 38 L42 46 L48 55")}
+      ${AL([up, up, down, down, up], t, kt)}
+      ${spark(74, 10, 0)}${spark(66, 6, t)}${spark(26, 62, t * .5)}`;
+  },
+
+  // headphones on, head nodding to the beat, snapping fingers, notes drifting out
+  headphones: D => {
+    const t = .6;
+    const note = (b, x0) => `<g>${move("translate", [`${x0} 14`, `${x0 + 8} -2`, `${x0 + 12} -16`], 3.2, "0;.5;1", `begin="${b}s"`)}
+      <g>${fade("0;1;1;0", 3.2, "0;.15;.65;1", b + "s")}
+        <ellipse class="ln" cx="0" cy="0" rx="2" ry="1.4" transform="rotate(-20)" style="fill:currentColor" stroke-width="1"/>
+        <path class="ln" stroke-width="1.3" d="M1.8 -.5 L1.8 -8 q3 1 4 4"/></g></g>`;
+    return `<g>${move("rotate", ["0 52 30", "9 52 30", "0 52 30"], t, "0;.35;1")}
         ${head(53, 22)}
-        <circle cx="54.5" cy="19.5" r=".9" style="fill:currentColor"/>
+        ${L("M45.5 21 Q53 8 60.5 21")}
+        <ellipse class="ln" cx="45.5" cy="22.5" rx="2.2" ry="3.6" style="fill:currentColor" stroke-width="1.2"/>
+        <ellipse class="ln" cx="60.5" cy="22.5" rx="2.2" ry="3.6" style="fill:currentColor" stroke-width="1.2"/>
       </g>
-      <path class="ln" ${paper} d="${L1}">${animD([L1, R1, L1], t)}</path>
-      <path class="ln" stroke-width="1.5" d="M27 80 Q48 88 70 82">
-        ${animD(["M25 79 Q45 89 67 84", "M33 84 Q55 89 75 79", "M25 79 Q45 89 67 84"], t)}</path>
-      ${L("M45 53 L55 53", "thick")}
-      ${AL([up, out, up], t)}
-      ${AL([out, up, out], t)}`;
+      ${swing(D, 1)}
+      ${AL(["M51 38 L59 46 L62 38", "M51 38 L59 45 L64 40", "M51 38 L59 46 L62 38"], t)}
+      ${note(0, 62)}${note(1.6, 64)}`;
   },
 
   sleepwalker: D => {
@@ -238,7 +249,8 @@ addEventListener("resize", () => { if (lane && Math.abs(lane.clientWidth - meado
 
 function buildLane() {
   lane = document.createElement("div");
-  lane.className = "lane floor";
+  // writing pieces get the strip at the end of the page, not fixed over the text
+  lane.className = document.body.classList.contains("piece") ? "lane inline" : "lane floor";
   lane.setAttribute("aria-hidden", "true");
   document.body.appendChild(lane);
   // start mid-parade so the line isn't empty on load

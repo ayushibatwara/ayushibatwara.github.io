@@ -1,45 +1,22 @@
-/* Home page only: Shantell Sans (light + loose), a lowercase name, ink-only
-   page, and a strip of grass at the bottom of the window where doodled stick
-   figures walk by (see assets/js/parade.js). The grass and flowers are the
-   only color on the page. */
+/* The parade: doodled stick figures walk in and out along a strip of grass
+   and flowers (see assets/js/parade.js). On most pages the strip is fixed to
+   the bottom of the window; on writing pieces (body.piece) it sits at the
+   end of the page instead, so it never covers the text while reading. */
 
-body.home {
-  --accent: #1b1b1b;
-  --ink: #1b1b1b;
-  --body: "Shantell Sans", sans-serif;
-  font-family: var(--body);
-  font-variation-settings: "INFM" 50, "BNCE" 10;
-  font-size: 1.12rem;
-  line-height: 1.65;
-  padding-bottom: 10rem; /* keep the last line clear of the grass */
+/* fixed strip: keep the last line clear of the grass, and let the "last
+   updated" footer flow after the text instead of hiding under the grass */
+body:not(.piece) {
+  padding-bottom: 10rem;
 }
 
-body.home h1 {
-  font-weight: 400;
-  font-variation-settings: "INFM" 100, "BNCE" 30;
-  font-size: 3.85rem;
-  text-transform: lowercase;
-  margin-bottom: 2rem;
-}
-
-body.home .site-nav a {
-  font-variant: normal;
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 1.07rem;
-}
-
-body.home .newthought {
-  font-variant: normal;
-  letter-spacing: 0;
-  font-weight: 600;
-}
-
-/* the fixed footer would sit under the grass, so let it flow after the text */
-body.home #last-updated {
+body:not(.piece) #last-updated {
   position: static;
   padding: 1rem 0 0;
   background: none;
+}
+
+body.piece {
+  padding-bottom: 0;
 }
 
 /* ---- the parade ---- */
@@ -55,6 +32,12 @@ body.home #last-updated {
   height: 130px;
   --fig: 76px;
   background: linear-gradient(transparent, var(--paper) 35%);
+}
+
+.lane.inline {
+  position: relative;
+  margin: 6rem 0 3.5rem; /* clear of the fixed "last updated" footer */
+  background: none;
 }
 
 .walker {
@@ -84,7 +67,7 @@ body.home #last-updated {
 
 .fig .thick { stroke-width: 4.2; }
 .fig .accent { stroke: var(--accent); }
-.fig text { fill: currentColor; font-family: var(--body); font-size: 11px; opacity: 0; }
+.fig text { fill: currentColor; font-family: inherit; font-size: 11px; opacity: 0; }
 
 body[data-boil="0"] .boil { filter: url(#boil0); }
 body[data-boil="1"] .boil { filter: url(#boil1); }
@@ -122,5 +105,4 @@ body[data-boil="2"] .boil { filter: url(#boil2); }
 
 @media (max-width: 760px) {
   .lane { height: 110px; --fig: 62px; }
-  body.home h1 { font-size: 3rem; }
 }
