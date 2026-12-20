@@ -2,12 +2,8 @@
 
 <span class="newthought">I love coffee & books.</span> I enjoy reading narrative nonfiction and historical fiction. I often add quotes from what I read [here](/writing/quotes/).  
 
-Currently reading: open to suggestions :)
-<!-- - *The Selfish Gene* by Richard Dawkins
-- *Superintelligence: Paths, Dangers, Strategies* by Nick Bostrom 
- - *Superforecasting* by Dan Gardner & Philip E. Tetlock
--->
-
+Currently reading: 
+- *The Seven Husbands of Evelyn Hugo* by Taylor Jenkins Reid
 
 Some of my favorites:
 - *The Boys in the Boat* by Daniel James Brown^[This was a book recommended by Ali Ghodsi, CEO of Databricks.]
