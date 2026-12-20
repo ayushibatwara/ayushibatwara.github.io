@@ -17,6 +17,7 @@ sed -e "s|/content/writing.md|/content/writing/$SLUG.md|" \
     -e "s|<title>Writing|<title>$TITLE|" \
     -e 's| class="active"||' \
     -e "s|<a href=\"/writing/\">|<a href=\"/writing/\" class=\"active\">|" \
+    -e 's|<body>|<body class="piece">|' \
     writing/index.html > "writing/$SLUG/index.html"
 
 if [ ! -f "content/writing/$SLUG.md" ]; then

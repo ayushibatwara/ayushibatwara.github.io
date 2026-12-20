@@ -1,9 +1,11 @@
 /* Tufte-style layout with sidenotes, adapted from tufte-css.
-   Accent: #003262 on a white ground. */
+   Set in Shantell Sans (a marker-style hand) to match the doodled stick
+   figures along the bottom (see parade.css / parade.js). Ink on white; the
+   grass and flowers are the only color. */
 
 :root {
-  --accent: #003262;
-  --ink: #151515;
+  --accent: #1b1b1b;
+  --ink: #1b1b1b;
   --paper: #ffffff;
 }
 
@@ -12,11 +14,13 @@ html {
 }
 
 body {
-  font-family: "EB Garamond", Palatino, "Palatino Linotype", Georgia, serif;
+  font-family: "Shantell Sans", "Comic Neue", sans-serif;
+  /* informality + bounce axes: "light + loose" */
+  font-variation-settings: "INFM" 50, "BNCE" 10;
   background-color: var(--paper);
   color: var(--ink);
-  font-size: 1.4rem;
-  line-height: 1.55;
+  font-size: 1.12rem;
+  line-height: 1.65;
   max-width: 1080px;
   margin: 0 auto;
   padding: 2.5rem 8% 6rem;
@@ -31,10 +35,8 @@ body {
 
 .site-nav a {
   color: var(--accent);
-  font-size: 1.05rem;
-  font-variant: small-caps;
-  letter-spacing: 0.18em;
-  text-transform: lowercase;
+  font-size: 1.07rem;
+  letter-spacing: 0.02em;
   text-decoration: none;
   margin-right: 2.2rem;
 }
@@ -48,6 +50,7 @@ body {
 
 h1 {
   font-weight: 400;
+  font-variation-settings: "INFM" 100, "BNCE" 30;
   font-size: 3.1rem;
   line-height: 1.1;
   margin: 0 0 2.8rem 0;
@@ -56,14 +59,14 @@ h1 {
 h2 {
   font-weight: 400;
   font-style: italic;
-  font-size: 2.1rem;
+  font-size: 1.85rem;
   margin: 2.6rem 0 1.4rem 0;
 }
 
 h3 {
   font-weight: 400;
   font-style: italic;
-  font-size: 1.7rem;
+  font-size: 1.45rem;
   margin: 2.2rem 0 1.2rem 0;
 }
 
@@ -133,7 +136,7 @@ li {
 }
 
 .piece-card .piece-title {
-  font-size: 1.75rem;
+  font-size: 1.45rem;
   text-decoration: none;
 }
 
@@ -151,7 +154,7 @@ li {
 
 .piece-card .piece-meta {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-style: italic;
   color: #9a9a9a;
 }
@@ -166,8 +169,14 @@ mark {
 
 /* Small-caps lead-in, e.g. <span class="newthought">These notes</span> */
 .newthought {
-  font-variant: small-caps;
-  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+
+/* the home page's big lowercase name */
+body.home h1 {
+  font-size: 3.85rem;
+  text-transform: lowercase;
+  margin-bottom: 2rem;
 }
 
 /* ---- Sidenotes ---- */
@@ -179,7 +188,7 @@ mark {
   position: absolute;
   left: 64%;
   width: 34%;
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 
@@ -190,7 +199,7 @@ mark {
 .sidenote-number:after {
   content: counter(sidenote-counter);
   color: var(--accent);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   position: relative;
   top: -0.5rem;
   left: 0.05rem;
@@ -199,7 +208,7 @@ mark {
 .sidenote:before {
   content: counter(sidenote-counter) ". ";
   color: var(--accent);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 input.margin-toggle {
@@ -217,6 +226,11 @@ label.margin-toggle {
 /* ---- Typst math (pre-rendered SVGs from tools/render-math.cjs) ---- */
 
 img.math-inline {
+  /* The SVGs are rendered for 21px text. The body is now 16.8px Shantell,
+     whose tall x-height makes it read larger than it is, so zoom the math
+     to 0.92 (zoom also scales the margins and vertical-align below, so the
+     baseline geometry holds). */
+  zoom: 0.92;
   /* Inline SVGs render at 15.75pt math size to match the 21px body text,
      with 7pt of vertical padding so tall glyphs aren't cropped (see
      typstSource in tools/render-math.cjs). The negative margins cancel the
@@ -238,6 +252,7 @@ img.math-inline {
 }
 
 img.math-display {
+  zoom: 0.92;
   display: block;
   margin: 2rem auto;
   max-width: 100%;
@@ -287,7 +302,7 @@ img.math-typst {
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 1.15rem;
+  font-size: 0.95rem;
   color: #9a9a9a;
 }
 
@@ -302,7 +317,7 @@ img.math-typst {
   margin: 0 auto;
   padding: 0.6rem 8% 1rem;
   background: var(--paper);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-style: italic;
   color: #9a9a9a;
 }
