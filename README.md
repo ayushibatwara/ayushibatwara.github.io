@@ -14,7 +14,7 @@ While `./preview.sh` is running, **http://localhost:8000/editor.html** is a brow
 ## Pages
 
 - `content/home.md` → /
-- `content/reading.md` → /reading/
+- `content/reading.md` → /reading/ — the three lists (currently reading, favorites, past reads) become piles of books on a desk. Write each book as `- *Title* by Author^[optional footnote]`. Clicking a book shows its quotes, pulled automatically from `content/writing/quotes.md` by matching the title in each quote's attribution; quotes that match no book go in the "Talks & articles" folder. Spine colors live in `SPINES` at the top of `assets/js/reading.js` (a book not listed there gets a plain oat spine).
 - `content/writing.md` → /writing/ (the index, with Technical and Essays sections)
 - `content/writing/<slug>.md` → /writing/`<slug>`/ (individual pieces)
 
