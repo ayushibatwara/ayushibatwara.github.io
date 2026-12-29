@@ -208,6 +208,11 @@ function layoutSidenotes(article) {
       await renderWritingIndex(article, md);
       return;
     }
+    if (src === "/content/reading.md" && typeof renderReading === "function") {
+      await renderReading(article, md); // assets/js/reading.js
+      document.fonts.ready.then(() => layoutSidenotes(article));
+      return;
+    }
     article.innerHTML = marked.parse(
       convertSidenotes(convertHighlights(TypstMath.transformMath(md).text))
     );

@@ -15,3 +15,4 @@ Other reads:
 - *Why Fish Don't Exist* by Lulu Miller^[This was recommended by a friend who attended Stanford. Notably, the book is about the founding president of Stanford.]
 - *How to Win Friends & Influence People* by Dale Carnegie
 - *Breakfast with Pops* by Adam Draper
+- *Superforecasting* by Philip E. Tetlock
